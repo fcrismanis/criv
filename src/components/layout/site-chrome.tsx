@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { Logo } from "@/components/brand/logo";
 
 const FOCUSED_PREFIXES = ["/diagnostico"];
 
@@ -24,9 +24,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <Link
               href="/"
-              className="text-lg font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
             >
-              {siteConfig.name}
+              <Logo size={24} />
             </Link>
             <Link
               href="/"

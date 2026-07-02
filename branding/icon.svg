@@ -1,0 +1,21 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="criv-icon-title">
+  <title id="criv-icon-title">CRIV — ícone de app</title>
+  <defs>
+    <linearGradient id="crivFlowGradientIcon" x1="42.6" y1="170.6" x2="213.3" y2="42.6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#07080a" />
+  <path
+    d="M42.6 170.6 L128 106.6 L213.3 42.6"
+    stroke="url(#crivFlowGradientIcon)"
+    stroke-width="19.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="42.6" cy="170.6" r="17" fill="#2563eb" />
+  <circle cx="128" cy="106.6" r="27.7" fill="#6366f1" />
+  <circle cx="213.3" cy="42.6" r="20.3" fill="#0ea5e9" />
+</svg>

@@ -64,9 +64,9 @@ export function PostCard({
         <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-2">
             <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-secondary-foreground">
-              {getInitials(author?.name ?? "VOLFE")}
+              {getInitials(author?.name ?? "CRIV")}
             </span>
-            {author?.name ?? "VOLFE"}
+            {author?.name ?? "CRIV"}
           </span>
           <span className="flex items-center gap-3">
             <span>{formatPostDate(post.publishedAt)}</span>

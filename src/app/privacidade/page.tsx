@@ -4,7 +4,7 @@ import { PlaceholderPage } from "@/components/placeholder-page";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description: "Política de privacidade da VOLFE.",
+  description: "Política de privacidade da CRIV.",
 };
 
 export default function PrivacidadePage() {
@@ -12,7 +12,7 @@ export default function PrivacidadePage() {
     <PlaceholderPage
       badge="Documento em elaboração"
       title="Política de Privacidade"
-      description="Nossa política de privacidade está sendo finalizada e será publicada aqui em breve. Dúvidas sobre o tratamento dos seus dados? Escreva para contato@volfe.com.br."
+      description="Nossa política de privacidade está sendo finalizada e será publicada aqui em breve. Dúvidas sobre o tratamento dos seus dados? Escreva para contato@criv.tech."
       ctaLabel="Voltar para a Home"
       ctaHref="/"
     />

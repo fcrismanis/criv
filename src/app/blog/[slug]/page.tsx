@@ -92,9 +92,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-secondary-foreground">
-                  {getInitials(author?.name ?? "VOLFE")}
+                  {getInitials(author?.name ?? "CRIV")}
                 </span>
-                Por <span className="font-medium text-foreground">{author?.name ?? "VOLFE"}</span>
+                Por <span className="font-medium text-foreground">{author?.name ?? "CRIV"}</span>
               </span>
               <span>{formatPostDate(post.publishedAt)}</span>
               <span className="flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-xs">

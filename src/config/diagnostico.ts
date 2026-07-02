@@ -1,13 +1,13 @@
 import type { DiagnosticoStep } from "@/types/diagnostico";
 
-export const DIAGNOSTICO_STORAGE_KEY = "volfe:diagnostico:v1";
+export const DIAGNOSTICO_STORAGE_KEY = "criv:diagnostico:v1";
 
 export const diagnosticoSteps: DiagnosticoStep[] = [
   {
     id: "boas-vindas",
     kind: "intro",
     agentMessage:
-      "Olá! Eu sou o agente de diagnóstico da VOLFE. Vou te fazer algumas perguntas rápidas sobre como sua empresa opera hoje, e no final te mostro onde a automação pode economizar tempo e dinheiro. Leva cerca de 5 minutos.",
+      "Olá! Eu sou o agente de diagnóstico da CRIV. Vou te fazer algumas perguntas rápidas sobre como sua empresa opera hoje, e no final te mostro onde a automação pode economizar tempo e dinheiro. Leva cerca de 5 minutos.",
   },
   {
     id: "nome",
@@ -136,7 +136,7 @@ export const diagnosticoSteps: DiagnosticoStep[] = [
     id: "consentimento",
     kind: "consent",
     agentMessage:
-      "Antes de gerar seu diagnóstico, preciso da sua confirmação: você concorda com o uso dos seus dados conforme a LGPD para receber este diagnóstico e contato da VOLFE?",
+      "Antes de gerar seu diagnóstico, preciso da sua confirmação: você concorda com o uso dos seus dados conforme a LGPD para receber este diagnóstico e contato da CRIV?",
     required: true,
   },
   {

@@ -5,9 +5,9 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
 import { navItems, ctaItem } from "@/config/nav";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -53,9 +53,9 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="text-lg font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
         >
-          {siteConfig.name}
+          <Logo size={24} />
         </Link>
 
         <nav
@@ -112,12 +112,8 @@ export function Header() {
               className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col bg-card p-6 shadow-xl"
             >
               <div className="flex items-center justify-between">
-                <Link
-                  href="/"
-                  onClick={() => setOpen(false)}
-                  className="text-lg font-semibold tracking-tight"
-                >
-                  {siteConfig.name}
+                <Link href="/" onClick={() => setOpen(false)}>
+                  <Logo size={24} />
                 </Link>
                 <button
                   ref={closeButtonRef}

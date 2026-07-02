@@ -19,7 +19,7 @@ export function HowItWorks() {
       <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Como a VOLFE funciona
+            Como a CRIV funciona
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Três etapas. Sem contrato inicial. Sem surpresas. Clique em cada uma para ver um

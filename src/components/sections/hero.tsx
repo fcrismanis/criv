@@ -75,7 +75,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Sua empresa perde horas todo dia com tarefas repetitivas. A VOLFE
+            Sua empresa perde horas todo dia com tarefas repetitivas. A CRIV
             identifica esses processos e automatiza o que consome seu tempo —
             para que você foque no que faz seu negócio crescer.
           </p>
@@ -123,7 +123,7 @@ export function Hero() {
               <div className="flex items-center gap-2">
                 <Bot className="size-4 text-muted-foreground" aria-hidden="true" />
                 <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                  Painel de agentes VOLFE
+                  Painel de agentes CRIV
                 </span>
               </div>
               <div className="flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1">

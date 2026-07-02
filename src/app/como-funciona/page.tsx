@@ -8,7 +8,7 @@ import { FaqAccordion } from "@/components/ui/faq-accordion";
 export const metadata: Metadata = {
   title: "Como Funciona",
   description:
-    "Entenda como a VOLFE identifica e automatiza os processos manuais da sua empresa, do diagnóstico à automação rodando.",
+    "Entenda como a CRIV identifica e automatiza os processos manuais da sua empresa, do diagnóstico à automação rodando.",
 };
 
 const FAQ_ITEMS = [

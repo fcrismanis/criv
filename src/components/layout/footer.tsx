@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { siteConfig } from "@/config/site";
+import { Logo } from "@/components/brand/logo";
 
 const solutionLinks = [
   { label: "Todas as Soluções", href: "/solucoes" },
@@ -28,8 +29,8 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
-              {siteConfig.name}
+            <Link href="/">
+              <Logo size={22} />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
               {siteConfig.description}
@@ -91,10 +92,10 @@ export function Footer() {
           </p>
           <p>São Paulo, Brasil</p>
           <a
-            href="mailto:contato@volfe.com.br"
+            href="mailto:contato@criv.tech"
             className="transition-colors hover:text-foreground"
           >
-            contato@volfe.com.br
+            contato@criv.tech
           </a>
         </div>
       </div>

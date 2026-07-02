@@ -207,7 +207,7 @@ function StepPanel({ step, answers, setError, submitAnswer, startProcessing }: S
           />
           <span>
             Concordo com o uso dos meus dados conforme a{" "}
-            <span className="font-medium text-foreground">Política de Privacidade</span> da VOLFE, em
+            <span className="font-medium text-foreground">Política de Privacidade</span> da CRIV, em
             conformidade com a LGPD.
           </span>
         </label>

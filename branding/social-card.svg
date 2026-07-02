@@ -1,0 +1,37 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="criv-social-title">
+  <title id="criv-social-title">CRIV — Agentes de IA para empresas</title>
+  <defs>
+    <linearGradient id="crivFlowGradientSocial" x1="120" y1="380" x2="420" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <radialGradient id="crivGlowSocial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 250) rotate(45) scale(420)">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="crivGridSocial" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#f3f4f6" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#07080a" />
+  <rect width="1200" height="630" fill="url(#crivGridSocial)" />
+  <rect width="1200" height="630" fill="url(#crivGlowSocial)" />
+
+  <g>
+    <path
+      d="M120 380 L270 280 L420 180"
+      stroke="url(#crivFlowGradientSocial)"
+      stroke-width="10"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="120" cy="380" r="9" fill="#2563eb" />
+    <circle cx="270" cy="280" r="15" fill="#6366f1" />
+    <circle cx="420" cy="180" r="11" fill="#0ea5e9" />
+  </g>
+
+  <text x="120" y="470" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-weight="600" font-size="72" letter-spacing="-2" fill="#f3f4f6">CRIV</text>
+  <text x="120" y="518" font-family="Geist, ui-sans-serif, system-ui, sans-serif" font-weight="400" font-size="28" fill="#8b93a3">Agentes de IA para empresas.</text>
+</svg>

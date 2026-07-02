@@ -21,7 +21,7 @@ export function BlogHero() {
       <div className="animate-fade-up mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-28">
         <Badge variant="secondary" className="gap-1.5 py-1">
           <Sparkles className="size-3.5" aria-hidden="true" />
-          Blog VOLFE
+          Blog CRIV
         </Badge>
 
         <h1 className="tracking-display mt-6 text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">
