@@ -252,6 +252,8 @@ export function DiagnosticoResultado() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>
+            {/* Mock: apenas alterna o estado. Envio real futuro (Resend) sairá
+                de no-reply@criv.dev; conversas comerciais/proposta em comercial@criv.dev. */}
             <Button
               variant="outline"
               size="lg"

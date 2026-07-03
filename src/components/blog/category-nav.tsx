@@ -1,9 +1,14 @@
 import Link from "next/link";
 
 import { categories } from "@/config/blog";
+import { getPostsByCategory } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 
 export function CategoryNav({ activeSlug }: { activeSlug?: string }) {
+  const activeCategories = categories.filter(
+    (category) => getPostsByCategory(category.slug).length > 0
+  );
+
   return (
     <nav
       aria-label="Categorias do blog"
@@ -20,7 +25,7 @@ export function CategoryNav({ activeSlug }: { activeSlug?: string }) {
       >
         Todos
       </Link>
-      {categories.map((category) => {
+      {activeCategories.map((category) => {
         const isActive = category.slug === activeSlug;
         return (
           <Link

@@ -11,9 +11,12 @@ export function BlogPreview() {
     <section className="border-b border-border">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Do nosso blog</h2>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Da nossa mesa de trabalho
+          </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Automação, agentes de IA e integrações — na prática.
+            O que enxergamos operando por dentro de clínicas, escritórios, lojas e imobiliárias —
+            com a conta de quanto cada gargalo custa.
           </p>
         </div>
 

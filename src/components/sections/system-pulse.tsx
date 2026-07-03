@@ -22,6 +22,7 @@ const ROTATE_MS = 4200;
 export function SystemPulse() {
   const [index, setIndex] = React.useState(0);
   const [visible, setVisible] = React.useState(true);
+  const [pastHero, setPastHero] = React.useState(false);
 
   React.useEffect(() => {
     const interval = window.setInterval(() => {
@@ -36,9 +37,19 @@ export function SystemPulse() {
     return () => window.clearInterval(interval);
   }, []);
 
+  React.useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > 560);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div
-      className="pointer-events-none fixed bottom-4 left-4 z-30 hidden sm:block"
+      className={cn(
+        "pointer-events-none fixed bottom-4 left-4 z-30 hidden transition-opacity duration-300 sm:block",
+        pastHero ? "opacity-100" : "opacity-0"
+      )}
       aria-hidden="true"
     >
       <div className="flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 py-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] backdrop-blur-sm">

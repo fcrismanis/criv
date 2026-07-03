@@ -11,7 +11,7 @@ export default function AgendarPage() {
   return (
     <PlaceholderPage
       title="Agende uma conversa"
-      description="O agendamento online está em construção. Enquanto isso, escreva para contato@criv.tech ou comece pelo diagnóstico gratuito — leva 5 minutos."
+      description="O agendamento online está em construção. Enquanto isso, escreva para comercial@criv.dev ou comece pelo diagnóstico gratuito — leva 5 minutos."
     />
   );
 }

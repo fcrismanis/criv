@@ -1,0 +1,136 @@
+<Cena>
+
+São 8h47. A agenda da manhã tem sete pacientes. A recepcionista abre o sistema e já sabe o que vem: o paciente das 9h não confirmou, o das 10h30 mandou mensagem ontem à noite perguntando o endereço e o das 11h simplesmente não vai aparecer — como nas últimas duas terças.
+
+Às 9h15, a cadeira está vazia. O profissional espera. A sala de espera tem uma pessoa que chegou adiantada e dois horários que não vão render nada. Ninguém ligou para aquele paciente. Não deu tempo: a recepção passou a manhã atendendo telefone, remarcando e procurando prontuário.
+
+</Cena>
+
+Se você administra uma clínica, esse roteiro não é novidade. O horário vago não é um detalhe da rotina — é o buraco de receita mais silencioso e mais constante que existe em um consultório. E, ao contrário de quase tudo na operação de saúde, ele tem solução barata.
+
+## Por que o paciente falta (e quase nunca é má vontade)
+
+A leitura mais comum é "o paciente não valoriza". Na prática, o motivo é operacional, não moral. Três causas explicam a maior parte das faltas:
+
+**Distância entre a marcação e a consulta.** Uma consulta marcada com três semanas de antecedência já saiu da cabeça do paciente no dia seguinte. Sem um lembrete no momento certo, ele genuinamente esquece — ou marca outra coisa por cima.
+
+**Fricção para avisar.** O paciente até quer desmarcar, mas para isso precisa ligar em horário comercial, esperar a recepção atender e passar pelo constrangimento de cancelar por voz. É mais fácil simplesmente não aparecer. E quando ele some sem avisar, você perde duas vezes: o horário dele e a chance de encaixar outra pessoa.
+
+**Ausência de reforço.** Um único contato — a ligação da marcação — não sustenta a memória por semanas. O que sustenta é uma sequência: lembrete alguns dias antes, confirmação na véspera, lembrete no dia.
+
+Repare que nenhuma dessas causas se resolve "cobrando mais responsabilidade". Todas se resolvem com processo.
+
+## Quanto isso custa para a sua clínica
+
+Aqui é onde a conta fica desconfortável. Suponha uma clínica com um profissional, 20 atendimentos por dia e ticket médio de R$ 200. Uma taxa de falta de 20% — que é comum e muitas vezes subestimada — significa 4 horários vagos por dia.
+
+<Custo
+  titulo="O custo de um no-show de 20%"
+  itens={[
+    { label: "Por dia", value: "R$ 800" },
+    { label: "Por mês", value: "R$ 17,6 mil" },
+    { label: "Por ano", value: "R$ 211 mil" },
+  ]}
+  nota="Base: 4 faltas/dia × R$ 200 × 22 dias úteis. Multiplique por profissional. Em clínicas com 3 dentistas ou médicos, o número passa de meio milhão por ano."
+/>
+
+E isso é só a receita direta. Some o custo indireto: a recepção gastando tempo remarcando, o profissional ocioso entre um paciente e outro, e a fila de espera de quem queria aquele horário e não conseguiu. O horário vago é o único item da clínica que não tem estoque — o que não foi usado hoje não volta amanhã.
+
+## Como reduzir faltas — os princípios que funcionam
+
+Antes de falar de ferramenta, os princípios. Toda estratégia de redução de no-show que dá certo se apoia em quatro pilares:
+
+**1. Cadência, não contato único.** Um lembrete só é fraco. A sequência que funciona na prática é: confirmação 48h antes, lembrete na véspera e um último aviso na manhã do atendimento. Cada ponto de contato recupera uma fatia diferente de paciente.
+
+**2. Canal onde o paciente já está.** No Brasil, isso é WhatsApp. E-mail é ignorado, SMS tem alcance menor, ligação incomoda. A mensagem tem que chegar onde a pessoa já olha dez vezes por dia.
+
+**3. Resposta em um toque.** O paciente precisa confirmar ou cancelar respondendo "sim" ou "não" — sem ligar, sem baixar app, sem login. Quanto menor a fricção para avisar, mais gente avisa. E cada cancelamento antecipado é um horário que você reabre.
+
+**4. Reação ao cancelamento.** Cancelou? O horário volta para a lista de espera automaticamente e o próximo paciente é chamado. É aqui que a maioria das clínicas deixa dinheiro na mesa: recebe o "não vou poder ir" e não faz nada com ele.
+
+## Como a CRIV resolveria
+
+Quando desenhamos isso para uma clínica, não começamos pela tecnologia — começamos pela agenda que ela já usa. O objetivo é que nada mude para a recepção, exceto o telefone tocar menos.
+
+<ComoCriv>
+
+O fluxo que montamos costuma ter esta espinha dorsal:
+
+**Leitura da agenda.** A automação lê os agendamentos do sistema que a clínica já opera — sem trocar de software. Cada consulta nova entra numa régua de comunicação.
+
+**Régua de confirmação.** Três disparos de WhatsApp em momentos calibrados (48h, véspera, dia). O paciente responde com um toque. A resposta atualiza a agenda sozinha.
+
+**Recuperação do horário.** Um "não vou poder" dispara duas coisas ao mesmo tempo: libera o slot na agenda e avisa a lista de espera oferecendo o horário. O que era falta vira encaixe.
+
+**Escalonamento humano.** Se o paciente responde algo fora do script — uma dúvida, um pedido de remarcar para data específica — a conversa cai para a recepção com todo o histórico já na tela. A automação faz o repetitivo; a pessoa faz o que exige julgamento.
+
+**Painel de no-show.** Toda semana, um resumo: taxa de falta, horários recuperados e receita salva. Porque o que não é medido vira "acho que melhorou".
+
+O retorno costuma aparecer no primeiro mês. Uma clínica que sai de 20% para 8% de falta, no exemplo acima, recupera mais de R$ 130 mil por ano — contra um custo de implantação e operação que é uma fração disso.
+
+</ComoCriv>
+
+## Antes e depois
+
+<AntesDepois
+  antes={[
+    "Recepção liga paciente por paciente para confirmar — quando sobra tempo.",
+    "Cancelamento chega tarde, sem tempo de reabrir o horário.",
+    "Ninguém sabe a taxa real de falta.",
+    "Horário vago simplesmente se perde.",
+  ]}
+  depois={[
+    "Régua de confirmação roda sozinha, no WhatsApp, sem a recepção tocar.",
+    "Cancelamento libera o slot e chama a lista de espera na hora.",
+    "Taxa de falta e receita recuperada num painel semanal.",
+    "Horário vago vira encaixe automático.",
+  ]}
+/>
+
+## Erros que vemos todos os dias
+
+<Callout variant="alerta" titulo="Erros que vemos todos os dias">
+
+- **Um lembrete só, e cedo demais.** Avisar com uma semana de antecedência e não repetir na véspera. A memória do paciente não dura tanto.
+- **Mensagem longa e formal.** Texto de três parágrafos com "prezado paciente". Ninguém lê. Curto, claro e com a pergunta objetiva converte muito mais.
+- **Pedir que o paciente ligue para confirmar.** Se avisar dá trabalho, ele não avisa. A confirmação tem que caber em uma resposta.
+- **Não fazer nada com o cancelamento.** Receber o "não vou poder" e deixar o horário morrer. O ganho está em reagir a ele.
+- **Disparo em massa fora das regras.** Automatizar WhatsApp na base do improviso e arriscar o bloqueio do número principal da clínica.
+
+</Callout>
+
+## Quando NÃO automatizar
+
+<Callout variant="quando-nao" titulo="Quando isso não é prioridade">
+
+Se a sua clínica já opera com menos de 5% de falta e a agenda não é o gargalo — o gargalo é captar mais paciente —, atacar no-show rende pouco. Nesse caso, o esforço vai melhor aplicado na entrada de novos pacientes.
+
+Também não faz sentido automatizar confirmação se a sua base de contatos está desatualizada ou sem consentimento. Comunicação com paciente exige cuidado com dados (LGPD). Primeiro organiza-se a base e o opt-in; depois se automatiza.
+
+</Callout>
+
+## Checklist
+
+<Checklist
+  titulo="O que verificar amanhã na sua clínica"
+  itens={[
+    "Qual é a sua taxa real de falta? (Se você não sabe de cabeça, esse já é o primeiro problema.)",
+    "Quantos pontos de contato o paciente recebe antes da consulta — um ou uma sequência?",
+    "Por qual canal você lembra o paciente hoje? É onde ele realmente olha?",
+    "Para desmarcar, o paciente precisa ligar em horário comercial?",
+    "Quando alguém cancela, o horário é reoferecido a outra pessoa?",
+    "Você consegue dizer, em reais, quanto perdeu em faltas no mês passado?",
+  ]}
+/>
+
+## Conclusão
+
+Nenhuma clínica quebra por causa de uma falta. Ela sangra por causa de todas. O no-show é traiçoeiro justamente porque é pequeno e diário — some no meio da rotina e vira "faz parte". Não faz. É o horário de trabalho de um profissional caro, transformado em nada, várias vezes por semana.
+
+A pergunta que fica não é "como fazer o paciente valorizar mais". É mais simples: quanto da sua agenda você está disposto a continuar perdendo antes de tratar o horário vago como o problema de receita que ele é?
+
+<ProximoPasso>
+
+Se você não sabe hoje qual é a sua taxa de falta nem quanto ela custa por mês, comece por aí. O diagnóstico gratuito da CRIV coloca esse número na mesa e mostra quanto da sua agenda dá para blindar.
+
+</ProximoPasso>

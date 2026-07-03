@@ -11,7 +11,7 @@ export default function ContatoPage() {
   return (
     <PlaceholderPage
       title="Fale com a gente"
-      description="O formulário de contato está em construção. Enquanto isso, escreva para contato@criv.tech ou faça o diagnóstico gratuito — respondemos rápido."
+      description="O formulário de contato está em construção. Enquanto isso: assuntos gerais em contato@criv.dev, vendas e propostas em comercial@criv.dev, suporte em suporte@criv.dev — ou faça o diagnóstico gratuito, respondemos rápido."
     />
   );
 }

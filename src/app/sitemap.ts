@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { categories, posts } from "@/config/blog";
 import { segments } from "@/config/segments";
+import { toolkits } from "@/config/institucional";
 
 const STATIC_ROUTES = [
   "",
@@ -16,6 +17,13 @@ const STATIC_ROUTES = [
   "/termos",
   "/privacidade",
   "/cookies",
+  "/apresentacao",
+  "/automacoes",
+  "/metodologia",
+  "/portfolio",
+  "/toolkits",
+  "/hermes",
+  "/crm",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -40,12 +48,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteConfig.url}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
-    changeFrequency: "yearly",
+  const postEntries: MetadataRoute.Sitemap = posts
+    .filter((post) => !post.archived)
+    .map((post) => ({
+      url: `${siteConfig.url}/blog/${post.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    }));
+
+  const toolkitEntries: MetadataRoute.Sitemap = toolkits.map((toolkit) => ({
+    url: `${siteConfig.url}/toolkits/${toolkit.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...segmentEntries, ...categoryEntries, ...postEntries];
+  return [
+    ...staticEntries,
+    ...segmentEntries,
+    ...categoryEntries,
+    ...postEntries,
+    ...toolkitEntries,
+  ];
 }

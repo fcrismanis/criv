@@ -1,6 +1,27 @@
 # BRAND.md — CRIV
 
-Identidade visual oficial da CRIV Tecnologia (criv.tech). Conceito aprovado: **Flow Graph**.
+Identidade visual oficial da CRIV Tecnologia (criv.dev). Conceito aprovado: **Flow Graph**.
+
+## 0. Identidade oficial
+
+- **Marca:** CRIV
+- **Empresa:** CRIV Tecnologia
+- **Domínio:** criv.dev
+- **Tagline:** Automação inteligente para empresas brasileiras.
+
+### E-mails oficiais
+
+Fonte centralizada no código: `siteConfig.emails` em `src/config/site.ts`.
+
+| E-mail | Display name | Contexto de uso |
+| --- | --- | --- |
+| `contato@criv.dev` | CRIV Tecnologia | Contato institucional geral — footer, páginas legais, metadados |
+| `comercial@criv.dev` | Equipe Comercial CRIV | Vendas, propostas, diagnóstico, agendar conversa, CTAs comerciais, páginas de segmento |
+| `suporte@criv.dev` | Suporte CRIV | Suporte, dúvidas técnicas, atendimento ao cliente, futuro Hermes / Assistente CRIV |
+| `financeiro@criv.dev` | Financeiro CRIV | Cobrança, pagamentos, notas fiscais, contratos, termos comerciais |
+| `no-reply@criv.dev` | CRIV Tecnologia | E-mails automáticos — diagnóstico, confirmações, notificações, templates Resend |
+
+Assinatura institucional em conteúdo (blog, newsletter): **Equipe CRIV**. Envio real (Resend) ainda não implementado; automações futuras sairão de `no-reply@criv.dev`.
 
 ---
 

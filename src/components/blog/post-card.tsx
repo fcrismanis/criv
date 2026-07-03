@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Clock, Sparkles } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { formatPostDate, getAuthorBySlug, getCategoryBySlug, getInitials } from "@/lib/blog";
+import { PostCover } from "@/components/blog/post-cover";
+import { getCategoryBySlug } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types/blog";
 
@@ -14,75 +15,88 @@ export function PostCard({
   post: BlogPost;
   featured?: boolean;
 }) {
-  const author = getAuthorBySlug(post.authorSlug);
   const category = getCategoryBySlug(post.category);
+  const isPillar = featured && post.isPillar;
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block h-full">
       <Card
         className={cn(
-          "relative flex h-full flex-col gap-4 overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-electric/40 hover:shadow-xl hover:shadow-black/20",
-          featured && "gap-5 p-8 lg:p-10"
+          "relative flex h-full flex-col overflow-hidden p-0 transition-all hover:-translate-y-1 hover:border-electric/40 hover:shadow-xl hover:shadow-black/20",
+          isPillar && "border-electric/30 lg:grid lg:grid-cols-[1.1fr_1fr]"
         )}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-electric/0 blur-3xl transition-colors group-hover:bg-electric/10"
-          aria-hidden="true"
-        />
-
-        <div className="flex items-center justify-between gap-2">
-          {category && <Badge variant="secondary">{category.label}</Badge>}
-          {featured && (
-            <span className="rounded-full border border-electric/40 bg-electric/10 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-electric">
-              Em destaque
+        <div className={cn("relative", isPillar ? "lg:h-full" : "aspect-[9/4]")}>
+          <PostCover
+            slug={post.slug}
+            pillar={isPillar}
+            className="h-full w-full"
+          />
+          {isPillar && (
+            <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-electric/40 bg-background/80 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-electric backdrop-blur-sm">
+              <Sparkles className="size-3.5" aria-hidden="true" />
+              Artigo pilar
             </span>
           )}
         </div>
 
-        <h3
+        <div
           className={cn(
-            "font-semibold leading-snug transition-colors group-hover:text-electric",
-            featured ? "text-2xl lg:text-3xl" : "text-lg"
+            "flex flex-1 flex-col gap-3 p-6",
+            featured && "gap-4 p-8 lg:p-10"
           )}
         >
-          {post.title}
-        </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            {category && <Badge variant="secondary">{category.label}</Badge>}
+            {post.segment && (
+              <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground/70">
+                Segmento: {category?.label ?? post.segment}
+              </span>
+            )}
+          </div>
 
-        <p
-          className={cn(
-            "flex-1 leading-relaxed text-muted-foreground",
-            featured ? "text-base" : "text-sm"
+          <h3
+            className={cn(
+              "tracking-display font-semibold leading-snug transition-colors group-hover:text-electric",
+              featured ? "text-2xl lg:text-3xl" : "text-lg"
+            )}
+          >
+            {post.title}
+          </h3>
+
+          <p
+            className={cn(
+              "flex-1 leading-relaxed text-muted-foreground",
+              featured ? "text-base" : "text-sm"
+            )}
+          >
+            {post.excerpt}
+          </p>
+
+          {post.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {post.tags.slice(0, 3).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-border bg-secondary/40 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           )}
-        >
-          {post.excerpt}
-        </p>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <span className="flex size-6 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-secondary-foreground">
-              {getInitials(author?.name ?? "CRIV")}
-            </span>
-            {author?.name ?? "CRIV"}
-          </span>
-          <span className="flex items-center gap-3">
-            <span>{formatPostDate(post.publishedAt)}</span>
+          <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Clock className="size-3.5" aria-hidden="true" />
-              {post.readingTimeMinutes} min
+              {post.readingTimeMinutes} min de leitura
             </span>
-          </span>
+            <span className="inline-flex items-center gap-1.5 font-medium text-electric opacity-0 transition-opacity group-hover:opacity-100">
+              Ler artigo
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </div>
         </div>
-
-        {featured && (
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-electric">
-            Ler artigo
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </span>
-        )}
       </Card>
     </Link>
   );

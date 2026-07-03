@@ -9,7 +9,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Logo } from "@/components/brand/logo";
 
-const FOCUSED_PREFIXES = ["/diagnostico"];
+const FOCUSED_PREFIXES = ["/diagnostico", "/apresentacao", "/crm"];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

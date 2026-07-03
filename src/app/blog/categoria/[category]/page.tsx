@@ -21,10 +21,8 @@ export async function generateMetadata({
   const { category: categorySlug } = await params;
   const category = getCategoryBySlug(categorySlug);
   return {
-    title: category ? `Blog · ${category.label}` : "Blog",
-    description: category
-      ? `Artigos sobre ${category.label.toLowerCase()} para pequenas e médias empresas.`
-      : undefined,
+    title: category ? `Insights · ${category.label}` : "Insights",
+    description: category?.description,
   };
 }
 
@@ -57,6 +55,10 @@ export default async function BlogCategoryPage({
         <h1 className="tracking-display mt-6 text-3xl font-semibold sm:text-4xl lg:text-5xl">
           {category.label}
         </h1>
+
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {category.description}
+        </p>
 
         <div className="mt-10">
           <CategoryNav activeSlug={category.slug} />
