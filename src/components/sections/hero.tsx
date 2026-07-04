@@ -108,7 +108,7 @@ export function Hero() {
               ))}
             </div>
             <span>
-              Já ajudamos +50 pequenas e médias empresas a automatizar processos manuais
+              Projetos digitais criados para reduzir retrabalho, organizar processos e acelerar a rotina das empresas.
             </span>
           </div>
         </div>
