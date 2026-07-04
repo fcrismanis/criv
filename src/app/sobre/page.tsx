@@ -22,7 +22,7 @@ export default function SobrePage() {
         showMark
         eyebrow="Sobre a CRIV"
         title="Existimos para libertar empresas do trabalho manual repetitivo."
-        description={`Empresa brasileira de tecnologia, processos, governança e automação. ${companyFacts.cnpjStatus} desde ${companyFacts.foundedDate} — mais de ${companyFacts.yearsActive} anos construindo automação que respeita o jeito real de cada operação.`}
+        description={`Empresa brasileira de tecnologia, processos, governança e automação. ${companyFacts.cnpjStatus}, construindo automação que respeita o jeito real de cada operação.`}
       />
 
       <Section

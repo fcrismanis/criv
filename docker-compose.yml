@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: criv-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      - NODE_ENV=production
+
+  # nginx dockerizado só se o host NÃO tiver nginx nativo ocupando 80/443.
+  # Neste servidor (Hostinger) já existe nginx nativo em /etc/nginx —
+  # ver docs/deploy-self-hosted.md, seção "Servidor com nginx nativo existente".
+  nginx:
+    image: nginx:stable-alpine
+    container_name: criv-nginx
+    restart: unless-stopped
+    profiles: ["standalone-nginx"]
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/criv.dev.conf:/etc/nginx/conf.d/criv.dev.conf:ro
+      - ./nginx/certbot/conf:/etc/letsencrypt
+      - ./nginx/certbot/www:/var/www/certbot

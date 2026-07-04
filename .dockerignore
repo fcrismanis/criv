@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+npm-debug.log
+docs
+branding
+*.md
+.vercel
+.DS_Store

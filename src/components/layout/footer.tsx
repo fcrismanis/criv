@@ -22,6 +22,8 @@ const resourceLinks = [
   { label: "Apresentação", href: "/apresentacao" },
   { label: "Metodologia", href: "/metodologia" },
   { label: "Diagnóstico Gratuito", href: "/diagnostico" },
+  { label: "Workspace", href: "/janaina" },
+  { label: "Control", href: "/control" },
 ];
 
 const legalLinks = [
@@ -115,7 +117,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {YEAR} {siteConfig.company}. CNPJ 00.000.000/0001-00
+            © {YEAR} {siteConfig.company}
           </p>
           <p>São Paulo, Brasil</p>
           <a

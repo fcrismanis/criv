@@ -142,23 +142,35 @@ export function ApresentacaoNav({ slides }: { slides: ApresentacaoSlide[] }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goTo, slides, scrollToSlide]);
 
-  const progressPercent = ((activeIndex + 1) / slides.length) * 100;
-
   return (
     <>
-      {/* Indicador de progresso */}
+      {/* Rail de progresso — um segmento por slide, preenchido até o slide
+          atual. A numeração "01/02..." em cada slide continua existindo,
+          mas este rail é quem reflete a posição real no scroll. */}
       <div
         role="progressbar"
         aria-label="Progresso da apresentação"
         aria-valuemin={1}
         aria-valuemax={slides.length}
         aria-valuenow={activeIndex + 1}
-        className="fixed inset-x-0 top-0 z-50 h-1 bg-border"
+        className="fixed inset-x-0 top-0 z-50 flex h-1 gap-0.5 bg-background/80 px-0.5 backdrop-blur-sm"
       >
-        <div
-          className="h-full bg-gradient-to-r from-electric to-pulse motion-safe:transition-[width] motion-safe:duration-300"
-          style={{ width: `${progressPercent}%` }}
-        />
+        {slides.map((slide, index) => {
+          const isDone = index < activeIndex;
+          const isActive = index === activeIndex;
+          return (
+            <span
+              key={slide.id}
+              aria-hidden="true"
+              className={cn(
+                "h-full flex-1 origin-left motion-safe:transition-[transform,background-color] motion-safe:duration-300",
+                isDone && "scale-y-100 bg-electric/70",
+                isActive && "scale-y-150 bg-highlight shadow-[0_0_8px_-1px_var(--highlight)]",
+                !isDone && !isActive && "scale-y-100 bg-border"
+              )}
+            />
+          );
+        })}
       </div>
 
       {/* Índice lateral — desktop */}

@@ -18,11 +18,8 @@ import {
  * consistentes em todo o site.
  */
 
-/** CNPJ ativo desde 10/01/2018. Base para "mais de 8 anos" (ref. 2026). */
+/** Sem data de fundação nem tempo de vida — evita exposição desnecessária. */
 export const companyFacts = {
-  foundedDate: "10 de janeiro de 2018",
-  foundedYear: 2018,
-  yearsActive: 8,
   cnpjStatus: "CNPJ ativo",
   segments: [
     "Tecnologia",

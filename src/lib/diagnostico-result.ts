@@ -24,13 +24,19 @@ export type DiagnosticoRoadmapPhase = {
   description: string;
 };
 
+export type DiagnosticoBeforeAfterFormat = "horas" | "moeda";
+
 export type DiagnosticoBeforeAfter = {
   label: string;
   before: number;
   after: number;
   unit: string;
-  format: (value: number) => string;
+  formatType: DiagnosticoBeforeAfterFormat;
 };
+
+export function formatBeforeAfterValue(value: number, formatType: DiagnosticoBeforeAfterFormat): string {
+  return formatType === "moeda" ? `R$ ${value.toLocaleString("pt-BR")}` : `${value}h`;
+}
 
 export type DiagnosticoResult = {
   metrics: DiagnosticoMetric[];
@@ -44,6 +50,9 @@ export type DiagnosticoResult = {
   score: number;
   beforeAfter: DiagnosticoBeforeAfter[];
   roadmap: DiagnosticoRoadmapPhase[];
+  /** Preenchidos quando o resultado vem do OpenAI; ausentes no mock. */
+  resumoExecutivo?: string;
+  proximosPassos?: string[];
 };
 
 const TEAM_SIZE_MULTIPLIER: Record<string, number> = {
@@ -170,21 +179,21 @@ export function buildDiagnosticoResult(answers: DiagnosticoAnswers): Diagnostico
       before: hoursPerMonth,
       after: Math.round(hoursPerMonth * reductionFactor),
       unit: "h",
-      format: (value: number) => `${value}h`,
+      formatType: "horas",
     },
     {
       label: "Custo operacional / mês",
       before: savingsPerMonth,
       after: Math.round(savingsPerMonth * reductionFactor),
       unit: "R$",
-      format: (value: number) => `R$ ${value.toLocaleString("pt-BR")}`,
+      formatType: "moeda",
     },
     {
       label: "Tempo médio de resposta",
       before: 24,
       after: 2,
       unit: "h",
-      format: (value: number) => `${value}h`,
+      formatType: "horas",
     },
   ];
 

@@ -6,6 +6,15 @@ import { OpportunityCard, type OpportunityMock } from "@/components/crm/opportun
 import { ScoreCard } from "@/components/crm/score-card";
 import { Timeline, type TimelineEntryMock } from "@/components/crm/timeline";
 import { Activity, type ActivityItemMock } from "@/components/crm/activity";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
+import {
+  calcularPrioridade,
+  listAgendamentos,
+  listDiagnosticos,
+  listEmailEvents,
+  listLeads,
+} from "@/lib/supabase/crm-repo";
+import type { DiagnosticoAnswers } from "@/types/diagnostico";
 
 export const metadata: Metadata = {
   title: "CRM Operacional | CRIV",
@@ -13,7 +22,7 @@ export const metadata: Metadata = {
     "Visão institucional do CRM operacional CRIV: pipeline de Lead até Sucesso, diagnóstico, Resumo Hermes, reunião, proposta e implantação.",
 };
 
-const stages: StageMock[] = [
+const mockStages: StageMock[] = [
   { nome: "Lead", count: 18, valor: 210000 },
   { nome: "Diagnóstico", count: 12, valor: 165000 },
   { nome: "Resumo Hermes", count: 9, valor: 140000 },
@@ -23,7 +32,7 @@ const stages: StageMock[] = [
   { nome: "Sucesso", count: 11, valor: 320000 },
 ];
 
-const leads: LeadMock[] = [
+const mockLeads: LeadMock[] = [
   {
     id: "lead-1",
     nome: "Marina Alves",
@@ -50,7 +59,7 @@ const leads: LeadMock[] = [
   },
 ];
 
-const opportunities: OpportunityMock[] = [
+const mockOpportunities: OpportunityMock[] = [
   {
     id: "opp-1",
     titulo: "Automação WhatsApp — Loja Boa Vista",
@@ -67,7 +76,7 @@ const opportunities: OpportunityMock[] = [
   },
 ];
 
-const timelineEntries: TimelineEntryMock[] = [
+const mockTimelineEntries: TimelineEntryMock[] = [
   {
     id: "hist-1",
     tipo: "resumo-hermes",
@@ -91,13 +100,148 @@ const timelineEntries: TimelineEntryMock[] = [
   },
 ];
 
-const activityItems: ActivityItemMock[] = [
+const mockActivityItems: ActivityItemMock[] = [
   { id: "act-1", texto: "Novo lead via diagnóstico: Juliana Prado", data: "hoje" },
   { id: "act-2", texto: "Tarefa concluída: enviar proposta Loja Boa Vista", data: "ontem" },
   { id: "act-3", texto: "Score de diagnóstico atualizado: Rafael Souza", data: "2 dias" },
 ];
 
-export default function CrmPage() {
+function formatData(iso: string): string {
+  return new Date(iso).toLocaleDateString("pt-BR");
+}
+
+/**
+ * Busca dados reais no Supabase e monta as mesmas formas usadas pelos
+ * componentes (LeadMock, TimelineEntryMock, ActivityItemMock). Sem Supabase
+ * configurado, ou sem nenhum lead ainda salvo, cai no mock acima.
+ */
+async function buildCrmData(): Promise<{
+  usingMock: boolean;
+  leads: LeadMock[];
+  opportunities: OpportunityMock[];
+  timelineEntries: TimelineEntryMock[];
+  activityItems: ActivityItemMock[];
+  scoreMedio: number;
+  totalLeads: number;
+}> {
+  if (!isSupabaseConfigured()) {
+    return {
+      usingMock: true,
+      leads: mockLeads,
+      opportunities: mockOpportunities,
+      timelineEntries: mockTimelineEntries,
+      activityItems: mockActivityItems,
+      scoreMedio: 78,
+      totalLeads: 12,
+    };
+  }
+
+  const [leadRows, diagnosticoRows, agendamentoRows, emailEventRows] = await Promise.all([
+    listLeads(),
+    listDiagnosticos(),
+    listAgendamentos(),
+    listEmailEvents(),
+  ]);
+
+  if (leadRows.length === 0) {
+    return {
+      usingMock: true,
+      leads: mockLeads,
+      opportunities: mockOpportunities,
+      timelineEntries: mockTimelineEntries,
+      activityItems: mockActivityItems,
+      scoreMedio: 78,
+      totalLeads: 12,
+    };
+  }
+
+  const leadsById = new Map(leadRows.map((lead) => [lead.id, lead]));
+
+  const leads: LeadMock[] = leadRows.map((lead) => {
+    const diagnostico = diagnosticoRows.find((d) => d.lead_id === lead.id);
+    const urgencia = (diagnostico?.respostas as DiagnosticoAnswers | undefined)?.urgencia;
+    return {
+      id: lead.id,
+      nome: lead.nome ?? "—",
+      empresa: lead.empresa ?? "—",
+      origem: lead.origem,
+      score: diagnostico?.score ?? null,
+      responsavel: "comercial@criv.dev",
+      prioridade: diagnostico ? calcularPrioridade(diagnostico.score, urgencia) : undefined,
+      status: diagnostico?.status,
+    };
+  });
+
+  const scoresComValor = diagnosticoRows
+    .map((d) => d.score)
+    .filter((score): score is number => typeof score === "number");
+  const scoreMedio =
+    scoresComValor.length > 0
+      ? Math.round(scoresComValor.reduce((sum, score) => sum + score, 0) / scoresComValor.length)
+      : 0;
+
+  type Feed = { id: string; tipo: string; descricao: string; autor: string; createdAt: string };
+
+  const feed: Feed[] = [
+    ...diagnosticoRows.map((d) => ({
+      id: `diag-${d.id}`,
+      tipo: "diagnostico",
+      descricao: `Diagnóstico concluído — ${leadsById.get(d.lead_id ?? "")?.empresa ?? leadsById.get(d.lead_id ?? "")?.nome ?? "lead"} (score ${d.score ?? "—"})`,
+      autor: d.fonte === "openai" ? "openai" : "site",
+      createdAt: d.created_at,
+    })),
+    ...agendamentoRows.map((a) => ({
+      id: `agenda-${a.id}`,
+      tipo: "agendamento",
+      descricao: `Agendamento ${a.status} — ${leadsById.get(a.lead_id ?? "")?.empresa ?? leadsById.get(a.lead_id ?? "")?.nome ?? "lead"}`,
+      autor: a.provider,
+      createdAt: a.created_at,
+    })),
+    ...emailEventRows.map((e) => ({
+      id: `email-${e.id}`,
+      tipo: "email",
+      descricao: `E-mail ${e.tipo} para ${e.destinatario} (${e.status})`,
+      autor: "resend",
+      createdAt: e.created_at,
+    })),
+  ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  const timelineEntries: TimelineEntryMock[] = feed.slice(0, 6).map((item) => ({
+    id: item.id,
+    tipo: item.tipo,
+    descricao: item.descricao,
+    autor: item.autor,
+    data: formatData(item.createdAt),
+  }));
+
+  const activityItems: ActivityItemMock[] = feed.slice(0, 5).map((item) => ({
+    id: item.id,
+    texto: item.descricao,
+    data: formatData(item.createdAt),
+  }));
+
+  return {
+    usingMock: false,
+    leads,
+    opportunities: mockOpportunities,
+    timelineEntries,
+    activityItems,
+    scoreMedio,
+    totalLeads: leadRows.length,
+  };
+}
+
+export default async function CrmPage() {
+  const {
+    usingMock,
+    leads,
+    opportunities,
+    timelineEntries,
+    activityItems,
+    scoreMedio,
+    totalLeads,
+  } = await buildCrmData();
+
   return (
     <div className="bg-background">
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -109,13 +253,14 @@ export default function CrmPage() {
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Visão do funil comercial: Lead → Diagnóstico → Resumo Hermes → Reunião →
-          Proposta → Implantação → Sucesso. Dados de demonstração — sem persistência.
+          Proposta → Implantação → Sucesso.{" "}
+          {usingMock ? "Dados de demonstração — sem persistência." : "Dados reais do Supabase."}
         </p>
 
         <div className="mt-12">
           <h2 className="text-lg font-semibold text-foreground">Pipeline</h2>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
-            {stages.map((stage) => (
+            {mockStages.map((stage) => (
               <StageCard key={stage.nome} stage={stage} />
             ))}
           </div>
@@ -150,7 +295,7 @@ export default function CrmPage() {
           </div>
 
           <div className="space-y-8">
-            <ScoreCard scoreMedio={78} totalLeads={12} />
+            <ScoreCard scoreMedio={scoreMedio} totalLeads={totalLeads} />
             <Activity items={activityItems} />
           </div>
         </div>

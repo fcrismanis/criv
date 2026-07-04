@@ -91,9 +91,31 @@ export function useDiagnostico() {
   }, []);
 
   const startProcessing = React.useCallback(() => {
-    const timer = window.setTimeout(() => {
+    const timer = window.setTimeout(async () => {
       const current = diagnosticoStore.getSnapshot();
       diagnosticoStore.set({ ...current, completedAt: new Date().toISOString() });
+
+      try {
+        const response = await fetch("/api/diagnostico/gerar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answers: current.answers }),
+        });
+        if (response.ok) {
+          const body = await response.json();
+          if (body?.id) {
+            router.push(`/diagnostico/resultado?id=${body.id}`);
+            return;
+          }
+          if (body?.resultado) {
+            diagnosticoStore.set({ ...diagnosticoStore.getSnapshot(), resultado: body.resultado });
+            router.push("/diagnostico/resultado?mock=true");
+            return;
+          }
+        }
+      } catch {
+        // OpenAI/Supabase indisponíveis — segue no fallback local abaixo.
+      }
       router.push("/diagnostico/resultado?mock=true");
     }, PROCESSING_DELAY_MS);
     return () => window.clearTimeout(timer);

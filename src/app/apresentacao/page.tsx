@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -93,6 +94,28 @@ function Slide({
   );
 }
 
+/**
+ * CTA secundário discreto, só para esta página: um link de texto (sem
+ * borda/fundo) para não competir visualmente com o "Diagnóstico gratuito",
+ * que é a ação primária dos slides de fechamento.
+ */
+function ApresentacaoGhostLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      {children}
+    </Link>
+  );
+}
+
 export default function ApresentacaoPage() {
   return (
     <div
@@ -124,9 +147,9 @@ export default function ApresentacaoPage() {
             Agentes de IA, automação e inteligência operacional para pequenas e
             médias empresas — com método, governança e foco no processo real.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <PrimaryCta href="/diagnostico">Fazer diagnóstico gratuito</PrimaryCta>
-            <SecondaryCta href="/portfolio">Ver portfólio</SecondaryCta>
+            <ApresentacaoGhostLink href="/portfolio">Ver portfólio</ApresentacaoGhostLink>
           </div>
         </div>
       </section>
@@ -160,22 +183,49 @@ export default function ApresentacaoPage() {
         eyebrow="O custo do trabalho manual"
         title="O que ninguém mede também sai caro"
       >
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+        <div className="border-t border-border">
           {[
-            { v: "12h", l: "Perdidas por semana em tarefa manual, em média" },
-            { v: "R$ 2.400", l: "Custo operacional escondido por mês (estimado)" },
-            { v: "1 erro", l: "Basta para desfazer horas de trabalho" },
-            { v: "0", l: "Visibilidade sobre onde o tempo escoa" },
-          ].map((s) => (
-            <div key={s.l} className="flex flex-col gap-1.5">
-              <span className="font-mono text-3xl font-semibold tracking-tight text-electric sm:text-4xl">
+            {
+              v: "12h",
+              l: "Perdidas por semana em tarefa manual, em média",
+              impact: "≈ 48h/mês de time alocado no operacional",
+            },
+            {
+              v: "R$ 2.400",
+              l: "Custo operacional escondido por mês (estimado)",
+              impact: "R$ 28.800/ano sem linha no orçamento",
+            },
+            {
+              v: "1 erro",
+              l: "Basta para desfazer horas de trabalho",
+              impact: "Retrabalho não planejado, direto na margem",
+            },
+            {
+              v: "0",
+              l: "Visibilidade sobre onde o tempo escoa",
+              impact: "Decisão de investimento no escuro",
+            },
+          ].map((s, i) => (
+            <div
+              key={s.l}
+              className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-border py-5 sm:grid-cols-[3rem_1fr_auto] sm:gap-x-6"
+            >
+              <span className="font-mono text-xs text-electric sm:text-sm">
+                0{i + 1}
+              </span>
+              <span className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {s.l}
+              </span>
+              <span className="col-span-2 font-mono text-2xl font-semibold tracking-tight text-highlight sm:col-span-1 sm:text-right sm:text-3xl">
                 {s.v}
               </span>
-              <span className="text-sm text-muted-foreground">{s.l}</span>
+              <span className="col-span-2 text-xs text-muted-foreground/70 sm:col-start-2 sm:col-span-1">
+                {s.impact}
+              </span>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-xs text-muted-foreground">
+        <p className="mt-6 text-xs text-muted-foreground">
           Valores estimados com base em projetos similares. Cada diagnóstico gera
           uma análise específica para o negócio.
         </p>
@@ -388,29 +438,21 @@ export default function ApresentacaoPage() {
         </div>
       </Slide>
 
-      {/* 13 · CNPJ ativo desde 2018 */}
+      {/* 13 · Empresa constituída */}
       <Slide
         id="empresa"
         n="13"
         variant="grid"
         eyebrow="Empresa constituída"
-        title="CNPJ ativo desde 2018"
+        title="CNPJ ativo"
       >
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-8">
           <div className="flex flex-col gap-1.5">
             <span className="font-mono text-4xl font-semibold text-electric">
-              {companyFacts.foundedYear}
+              {companyFacts.cnpjStatus}
             </span>
             <span className="text-sm text-muted-foreground">
-              CNPJ ativo desde {companyFacts.foundedDate}
-            </span>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <span className="font-mono text-4xl font-semibold text-electric">
-              {companyFacts.yearsActive}+
-            </span>
-            <span className="text-sm text-muted-foreground">
-              Anos de existência empresarial
+              Empresa brasileira constituída
             </span>
           </div>
           <div className="flex flex-col gap-1.5">
@@ -463,9 +505,9 @@ export default function ApresentacaoPage() {
             recebe uma leitura inicial das oportunidades de automação no seu
             negócio.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <PrimaryCta href="/diagnostico">Fazer diagnóstico gratuito</PrimaryCta>
-            <SecondaryCta href="/agendar">Agendar uma conversa</SecondaryCta>
+            <ApresentacaoGhostLink href="/agendar">Agendar uma conversa</ApresentacaoGhostLink>
           </div>
           <p className="mt-10 flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Logo variant="mark" size={18} />

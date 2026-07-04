@@ -52,6 +52,8 @@ export type DiagnosticoState = {
   stepIndex: number;
   answers: DiagnosticoAnswers;
   completedAt?: string;
+  /** Resultado gerado (OpenAI ou mock) preservado localmente quando não há Supabase configurado. */
+  resultado?: import("@/lib/diagnostico-result").DiagnosticoResult;
 };
 
 export type ChatMessageRole = "agent" | "user";

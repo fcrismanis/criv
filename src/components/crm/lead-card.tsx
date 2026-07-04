@@ -8,6 +8,14 @@ export type LeadMock = {
   origem: string;
   score: number | null;
   responsavel: string;
+  prioridade?: "alta" | "media" | "baixa";
+  status?: string;
+};
+
+const PRIORIDADE_LABEL: Record<"alta" | "media" | "baixa", string> = {
+  alta: "Alta",
+  media: "Média",
+  baixa: "Baixa",
 };
 
 export function LeadCard({ lead }: { lead: LeadMock }) {
@@ -24,6 +32,14 @@ export function LeadCard({ lead }: { lead: LeadMock }) {
         <span>Score: {lead.score ?? "—"}</span>
         <span>{lead.responsavel}</span>
       </CardContent>
+      {(lead.prioridade || lead.status) && (
+        <CardContent className="flex items-center gap-2 pt-0">
+          {lead.prioridade && (
+            <Badge variant="secondary">Prioridade {PRIORIDADE_LABEL[lead.prioridade]}</Badge>
+          )}
+          {lead.status && <Badge variant="outline">{lead.status}</Badge>}
+        </CardContent>
+      )}
     </Card>
   );
 }

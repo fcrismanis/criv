@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Portfólio",
   description:
-    "Conheça a CRIV: empresa brasileira de tecnologia, processos, governança e automação, com CNPJ ativo desde 2018 e foco em pequenas e médias empresas.",
+    "Conheça a CRIV: empresa brasileira de tecnologia, processos, governança e automação, com CNPJ ativo e foco em pequenas e médias empresas.",
 };
 
 const whatWeDo = [
@@ -46,8 +46,7 @@ const whatWeDo = [
 ];
 
 const trustReasons = [
-  `Empresa constituída, com ${companyFacts.cnpjStatus.toLowerCase()} desde ${companyFacts.foundedDate}.`,
-  `Mais de ${companyFacts.yearsActive} anos de existência empresarial.`,
+  `Empresa constituída, com ${companyFacts.cnpjStatus.toLowerCase()}.`,
   "Fundada e conduzida por quem executa: Fabio e Janaina.",
   "Método apoiado em frameworks reconhecidos (ISO, ITIL, COBIT, PMI).",
   "Diagnóstico antes da venda — nada de automação genérica empurrada às cegas.",
@@ -69,9 +68,8 @@ export default function PortfolioPage() {
 
       {/* Números / credenciais em destaque */}
       <Section muted>
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-          <Stat value={`${companyFacts.foundedYear}`} label="CNPJ ativo desde 10/01" />
-          <Stat value={`${companyFacts.yearsActive}+ anos`} label="De existência empresarial" />
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+          <Stat value={companyFacts.cnpjStatus} label="Empresa constituída" />
           <Stat value="2" label="Fundadores que executam" />
           <Stat value="PMEs" label="Foco no mercado brasileiro" />
         </div>

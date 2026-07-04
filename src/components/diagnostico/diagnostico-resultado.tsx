@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Mail, Map, TrendingUp, Zap } from "lucide-react";
 
 import { diagnosticoStore } from "@/lib/diagnostico-store";
-import { buildDiagnosticoResult } from "@/lib/diagnostico-result";
+import { buildDiagnosticoResult, type DiagnosticoResult } from "@/lib/diagnostico-result";
+import type { DiagnosticoAnswers } from "@/types/diagnostico";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,12 +30,86 @@ export function DiagnosticoResultado() {
     diagnosticoStore.getSnapshot,
     diagnosticoStore.getServerSnapshot
   );
-  const answers = state.answers;
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  const [remote, setRemote] = React.useState<{
+    answers: DiagnosticoAnswers;
+    result: DiagnosticoResult;
+  } | null>(null);
+  const [remoteLoading, setRemoteLoading] = React.useState(Boolean(id));
+
+  React.useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
+    fetch(`/api/diagnostico/${id}`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error("fetch_failed");
+        const body = await res.json();
+        return body.diagnostico as { respostas: DiagnosticoAnswers; resultado: DiagnosticoResult };
+      })
+      .then((diagnostico) => {
+        if (cancelled) return;
+        setRemote({ answers: diagnostico.respostas, result: diagnostico.resultado });
+      })
+      .catch(() => {
+        // Sem Supabase configurado, id inválido, ou sem acesso — cai no fallback local abaixo.
+      })
+      .finally(() => {
+        if (!cancelled) setRemoteLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  const answers = remote?.answers ?? state.answers;
   const result = React.useMemo(
-    () => (answers.nome ? buildDiagnosticoResult(answers) : null),
-    [answers]
+    () =>
+      remote?.result ?? state.resultado ?? (answers.nome ? buildDiagnosticoResult(answers) : null),
+    [remote, state.resultado, answers]
   );
   const [emailSent, setEmailSent] = React.useState(false);
+  const [emailSending, setEmailSending] = React.useState(false);
+  const [emailError, setEmailError] = React.useState<string | null>(null);
+
+  const handleSendEmail = React.useCallback(async () => {
+    if (!answers.email) {
+      setEmailError("Cadastre um e-mail no diagnóstico para receber o resultado.");
+      return;
+    }
+    setEmailSending(true);
+    setEmailError(null);
+    try {
+      const response = await fetch("/api/diagnostico/enviar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        if (body?.error === "not_configured") {
+          setEmailError("Envio por e-mail ainda não está configurado. Fale com comercial@criv.dev.");
+        } else {
+          setEmailError("Não foi possível enviar o e-mail agora. Tente novamente.");
+        }
+        return;
+      }
+      setEmailSent(true);
+    } catch {
+      setEmailError("Não foi possível enviar o e-mail agora. Tente novamente.");
+    } finally {
+      setEmailSending(false);
+    }
+  }, [answers]);
+
+  if (remoteLoading && !answers.nome) {
+    return (
+      <div className="flex flex-col items-center gap-4 text-center">
+        <p className="text-lg text-muted-foreground">Carregando seu diagnóstico...</p>
+      </div>
+    );
+  }
 
   if (!answers.nome || !result) {
     return (
@@ -179,14 +255,15 @@ export function DiagnosticoResultado() {
               className="animate-scale-in p-5 transition-all duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-[0_16px_40px_-20px_rgba(37,99,235,0.45)]"
               style={{ animationDelay: `${index * 90}ms` }}
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-2">
                 <span className="text-sm font-semibold">{opportunity.title}</span>
                 <Badge
                   variant="outline"
                   className={
-                    opportunity.impact === "Alto"
+                    "w-fit whitespace-nowrap " +
+                    (opportunity.impact === "Alto"
                       ? "border-highlight/40 text-highlight"
-                      : "border-border text-muted-foreground"
+                      : "border-border text-muted-foreground")
                   }
                 >
                   Impacto {opportunity.impact}
@@ -252,18 +329,23 @@ export function DiagnosticoResultado() {
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </Button>
-            {/* Mock: apenas alterna o estado. Envio real futuro (Resend) sairá
-                de no-reply@criv.dev; conversas comerciais/proposta em comercial@criv.dev. */}
             <Button
               variant="outline"
               size="lg"
-              onClick={() => setEmailSent(true)}
-              disabled={emailSent}
+              onClick={handleSendEmail}
+              disabled={emailSent || emailSending}
             >
               <Mail className="size-4" aria-hidden="true" />
-              {emailSent ? "Diagnóstico enviado" : "Receber por e-mail"}
+              {emailSent
+                ? "Diagnóstico enviado"
+                : emailSending
+                ? "Enviando..."
+                : "Receber por e-mail"}
             </Button>
           </div>
+          {emailError && (
+            <p className="mt-3 text-sm text-red-400 sm:text-right">{emailError}</p>
+          )}
         </div>
       </section>
     </div>
