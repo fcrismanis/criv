@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
-import { isOpenAIConfigured } from "@/lib/openai/client";
+import { isOpenRouterConfigured } from "@/lib/openrouter/client";
 import { isN8nConfigured } from "@/lib/n8n";
 import { resendClient } from "@/lib/resend";
 import {
@@ -207,7 +207,7 @@ function buildSystemChecks(): SystemCheck[] {
   return [
     { nome: "Supabase", ok: isSupabaseConfigured() },
     { nome: "Resend", ok: Boolean(resendClient) },
-    { nome: "OpenAI", ok: isOpenAIConfigured() },
+    { nome: "OpenRouter", ok: isOpenRouterConfigured() },
     { nome: "n8n", ok: isN8nConfigured() },
     { nome: "Cal.com", ok: Boolean(process.env.NEXT_PUBLIC_CAL_LINK) },
   ];
@@ -221,6 +221,7 @@ const quickLinks = [
   { label: "Docs n8n", href: "/docs/backend/n8n-bridge.md" },
   { label: "Docs Supabase", href: "/docs/database/supabase-v1.sql" },
   { label: "Health check", href: "/api/health" },
+  { label: "Webmail", href: "https://mail.hostinger.com/", external: true },
 ];
 
 function KpiCard({ label, value }: { label: string; value: string | number }) {
@@ -329,15 +330,27 @@ export default async function ControlCenterPage() {
               <h2 className="text-lg font-semibold text-foreground">Links rápidos</h2>
               <Card className="mt-4">
                 <CardContent className="flex flex-col gap-3 p-4">
-                  {quickLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  {quickLinks.map((link) =>
+                    link.external ? (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </Link>
+                    )
+                  )}
                 </CardContent>
               </Card>
             </div>

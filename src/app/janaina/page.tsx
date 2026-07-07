@@ -268,6 +268,14 @@ export default async function JanainaWorkspacePage() {
           >
             Enviar proposta
           </a>
+          <a
+            href="https://mail.hostinger.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary/50"
+          >
+            Webmail
+          </a>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">

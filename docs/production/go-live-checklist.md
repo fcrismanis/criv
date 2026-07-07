@@ -25,7 +25,7 @@ onde-checar; nenhum aqui exige nova feature, só verificação.
       — só via Nginx).
 - [ ] `docker compose up -d --build` reproduz o estado atual sem erro.
 - [ ] Variáveis de ambiente do container carregadas (`docker exec criv-app
-      env | grep -E 'SUPABASE|RESEND|OPENAI|N8N|INTERNAL|CAL'` — confirmar
+      env | grep -E 'SUPABASE|RESEND|OPENROUTER|N8N|INTERNAL|CAL'` — confirmar
       presença, não vazar valor em log compartilhado).
 
 ## Nginx
@@ -45,7 +45,7 @@ inspeção do `.env`/secret manager usado no deploy:
 - [ ] `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
 - [ ] `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `COMMERCIAL_EMAIL`
 - [ ] `NEXT_PUBLIC_CAL_LINK`
-- [ ] `OPENAI_API_KEY`, `OPENAI_MODEL`
+- [ ] `AI_PROVIDER`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_BASE_URL`
 - [ ] `N8N_WEBHOOK_URL`, `N8N_WEBHOOK_SECRET`
 - [ ] `INTERNAL_ACCESS_TOKEN`
 - [ ] Nenhuma env de exemplo (`.env.example`) foi copiada com valor vazio
@@ -72,11 +72,11 @@ inspeção do `.env`/secret manager usado no deploy:
 - [ ] `/agendar` carrega o embed sem erro de console.
 - [ ] `/api/health` retorna `"calcom": "configured"`.
 
-## OpenAI
+## OpenRouter
 
-- [ ] `OPENAI_API_KEY` válida e com crédito/limite disponível.
-- [ ] `/api/health` retorna `"openai": "configured"`.
-- [ ] Diagnóstico real (não mock) gera resultado coerente em teste manual.
+- [ ] `OPENROUTER_API_KEY` válida e com crédito/limite disponível (se/quando IA real for ativada).
+- [ ] `/api/health` retorna `"openrouter": "configured"` e `"ai_provider": "openrouter"`.
+- [ ] Enquanto OpenRouter não estiver configurado, diagnóstico segue no fallback mock — comportamento esperado, não é falha.
 
 ## n8n
 

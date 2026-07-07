@@ -40,6 +40,14 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+          <a
+            href="https://mail.hostinger.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Webmail
+          </a>
         </nav>
       </div>
       {children}

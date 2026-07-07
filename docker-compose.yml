@@ -10,6 +10,21 @@ services:
     environment:
       - NODE_ENV=production
 
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: criv-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - N8N_HOST=n8n.criv.dev
+      - N8N_PROTOCOL=https
+      - N8N_PORT=5678
+      - WEBHOOK_URL=https://n8n.criv.dev/
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+    volumes:
+      - n8n_data:/home/node/.n8n
+
   # nginx dockerizado só se o host NÃO tiver nginx nativo ocupando 80/443.
   # Neste servidor (Hostinger) já existe nginx nativo em /etc/nginx —
   # ver docs/deploy-self-hosted.md, seção "Servidor com nginx nativo existente".
@@ -27,3 +42,6 @@ services:
       - ./nginx/criv.dev.conf:/etc/nginx/conf.d/criv.dev.conf:ro
       - ./nginx/certbot/conf:/etc/letsencrypt
       - ./nginx/certbot/www:/var/www/certbot
+
+volumes:
+  n8n_data:

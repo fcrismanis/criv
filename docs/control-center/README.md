@@ -23,7 +23,7 @@ separadamente.
 **Saúde do sistema** — checagem de env vars via helpers existentes:
 - Supabase → `isSupabaseConfigured()` (`NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`)
 - Resend → `resendClient` não nulo (`RESEND_API_KEY`)
-- OpenAI → `isOpenAIConfigured()` (`OPENAI_API_KEY`)
+- OpenRouter → `isOpenRouterConfigured()` (`OPENROUTER_API_KEY`)
 - n8n → `isN8nConfigured()` (`N8N_WEBHOOK_URL`)
 - Cal.com → presença de `NEXT_PUBLIC_CAL_LINK`
 

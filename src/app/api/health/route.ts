@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { isSupabaseConfigured } from "@/lib/supabase/server";
-import { isOpenAIConfigured } from "@/lib/openai/client";
+import { isOpenRouterConfigured } from "@/lib/openrouter/client";
 import { isN8nConfigured } from "@/lib/n8n";
 import { resendClient } from "@/lib/resend";
 import packageJson from "../../../../package.json";
@@ -14,7 +14,7 @@ function status(ok: boolean): IntegrationStatus {
 
 /**
  * Apenas presença/config de env vars via helpers já existentes — nenhuma
- * chamada externa (sem round-trip pro Supabase/Resend/OpenAI/n8n/Cal.com).
+ * chamada externa (sem round-trip pro Supabase/Resend/OpenRouter/n8n/Cal.com).
  * Nunca retorna valor de env, só o booleano derivado.
  */
 export async function GET() {
@@ -27,10 +27,11 @@ export async function GET() {
       integrations: {
         supabase: status(isSupabaseConfigured()),
         resend: status(Boolean(resendClient)),
-        openai: status(isOpenAIConfigured()),
+        openrouter: status(isOpenRouterConfigured()),
         n8n: status(isN8nConfigured()),
         calcom: status(Boolean(process.env.NEXT_PUBLIC_CAL_LINK)),
       },
+      ai_provider: "openrouter",
     },
     { status: 200 }
   );

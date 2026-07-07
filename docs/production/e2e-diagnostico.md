@@ -10,10 +10,13 @@ esperado difere e está marcado abaixo.
 2. Preenche as respostas do diagnóstico e envia
    (`POST /api/diagnostico/gerar`).
 3. Resultado é gerado:
-   - **Com `OPENAI_API_KEY`**: `gerarDiagnosticoComOpenAI()` chama a
-     OpenAI, `fonte: "openai"`.
-   - **Sem**: `buildDiagnosticoResult()` calcula localmente,
+   - Provider oficial de IA é OpenRouter (`AI_PROVIDER=openrouter`,
+     ver [openrouter.md](../backend/openrouter.md)). Hoje nenhuma key
+     de produção está configurada (OpenRouter nem legado OpenAI) —
+     fluxo real cai sempre em `buildDiagnosticoResult()` (mock),
      `fonte: "mock"`.
+   - Quando IA real for ativada via OpenRouter, `fonte` passa a
+     refletir o provider usado.
 4. Se Supabase configurado, `saveDiagnostico()` grava lead + diagnóstico
    (tabelas `leads`/`diagnosticos`) e retorna um `id`. Sem Supabase,
    `id: null` — resultado só existe na resposta da API, não persiste.
@@ -34,13 +37,16 @@ esperado difere e está marcado abaixo.
 
 ## Teste com env real
 
-Pré-requisito: `OPENAI_API_KEY`, Supabase, `RESEND_API_KEY`,
+Pré-requisito: `OPENROUTER_API_KEY`, Supabase, `RESEND_API_KEY`,
 `N8N_WEBHOOK_URL` todos configurados (ver
-[go-live-checklist.md](go-live-checklist.md)).
+[go-live-checklist.md](go-live-checklist.md)). Nota: por enquanto
+OpenRouter não está ativado em produção — este teste vale quando a
+migração da geração real (ver [openrouter.md](../backend/openrouter.md))
+estiver feita.
 
 1. Preencher `/diagnostico` com dados de teste realistas (nome/e-mail que
    você controla).
-2. Confirmar resposta de `/api/diagnostico/gerar` com `fonte: "openai"` e
+2. Confirmar resposta de `/api/diagnostico/gerar` com `fonte: "openrouter"` e
    `id` não nulo.
 3. Confirmar linha nova em `leads` e `diagnosticos` no Supabase (via
    dashboard Supabase ou `/crm`, `/janaina`, `/control`).
@@ -56,8 +62,9 @@ Pré-requisito: `OPENAI_API_KEY`, Supabase, `RESEND_API_KEY`,
 Objetivo: garantir que remover uma integração não quebra a experiência do
 usuário final, só reduz funcionalidade.
 
-1. Sem `OPENAI_API_KEY`: `/diagnostico` ainda gera resultado (`fonte:
-   "mock"`), coerente mas não personalizado por IA.
+1. Sem `OPENROUTER_API_KEY`: `/diagnostico` ainda gera resultado (`fonte:
+   "mock"`), coerente mas não personalizado por IA. Estado atual de
+   produção.
 2. Sem Supabase: resultado ainda aparece pro usuário, mas `id: null` — sem
    persistência, `/crm`/`/janaina`/`/control` continuam com dado mock
    próprio deles (não veem esse lead).
@@ -79,9 +86,10 @@ usuário final, só reduz funcionalidade.
 
 ## Erros comuns
 
-- **Resultado sempre `fonte: "mock"` mesmo com `OPENAI_API_KEY` setada** —
-  conferir se a key é válida e tem crédito; `gerarDiagnosticoComOpenAI`
-  engole erro e cai pro mock silenciosamente (ver log do servidor).
+- **Resultado sempre `fonte: "mock"` mesmo com `OPENROUTER_API_KEY` setada** —
+  hoje a geração real ainda não foi migrada pro client OpenRouter (só
+  `/api/health` reporta config); ver [openrouter.md](../backend/openrouter.md)
+  "Próximos passos".
 - **`id: null` mesmo com Supabase configurado** — conferir
   `isSupabaseConfigured()` (URL + service role key) e se a tabela
   `leads`/`diagnosticos` existe com o schema esperado

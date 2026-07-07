@@ -15,9 +15,12 @@ nenhuma chamada de rede:
 
 - `isSupabaseConfigured()` — `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`
 - `resendClient` não nulo — `RESEND_API_KEY`
-- `isOpenAIConfigured()` — `OPENAI_API_KEY`
+- `isOpenRouterConfigured()` — `OPENROUTER_API_KEY` (ver [openrouter.md](../backend/openrouter.md))
 - `isN8nConfigured()` — `N8N_WEBHOOK_URL`
 - `calcom` — presença de `NEXT_PUBLIC_CAL_LINK`
+
+Campo `ai_provider` é fixo (`"openrouter"`) — indica o provider
+oficial escolhido, não depende de env configurada.
 
 ## Exemplo de output
 
@@ -30,10 +33,11 @@ nenhuma chamada de rede:
   "integrations": {
     "supabase": "configured",
     "resend": "configured",
-    "openai": "not_configured",
+    "openrouter": "not_configured",
     "n8n": "not_configured",
     "calcom": "configured"
-  }
+  },
+  "ai_provider": "openrouter"
 }
 ```
 

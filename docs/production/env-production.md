@@ -28,8 +28,10 @@ SUPABASE_SERVICE_ROLE_KEY=
 RESEND_API_KEY=
 RESEND_FROM_EMAIL=no-reply@criv.dev
 COMMERCIAL_EMAIL=comercial@criv.dev
-OPENAI_API_KEY=
-OPENAI_MODEL=gpt-4o-mini
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=z-ai/glm-5.2
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 N8N_WEBHOOK_URL=
 N8N_WEBHOOK_SECRET=
 NEXT_PUBLIC_CAL_LINK=
@@ -52,8 +54,9 @@ chmod 600 .env.production
 | `RESEND_API_KEY` | Resend → API Keys |
 | `RESEND_FROM_EMAIL` | `no-reply@criv.dev` — domínio já verificado no Resend |
 | `COMMERCIAL_EMAIL` | `comercial@criv.dev` — fixo, ver `siteConfig.emails` |
-| `OPENAI_API_KEY` | OpenAI Platform → API Keys |
-| `OPENAI_MODEL` | `gpt-4o-mini` — fixo, sem necessidade de alterar |
+| `OPENROUTER_API_KEY` | OpenRouter → Keys |
+| `OPENROUTER_MODEL` | `z-ai/glm-5.2` — fixo, sem necessidade de alterar |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` — fixo |
 | `N8N_WEBHOOK_URL` | Painel n8n → workflow de produção → nó Webhook → URL |
 | `N8N_WEBHOOK_SECRET` | Definido junto com o webhook no n8n (não gerado pelo app) |
 | `NEXT_PUBLIC_CAL_LINK` | Cal.com → link do evento/usuário (ex: `usuario/30min`) |
