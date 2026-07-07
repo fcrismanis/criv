@@ -51,8 +51,10 @@ export default function SobrePage() {
           {founders.map((f) => (
             <Card key={f.name} className="p-8">
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-                <div className="md:w-64 md:shrink-0">
-                  <h3 className="text-2xl font-semibold">{f.name}</h3>
+                <div className="md:w-72 md:shrink-0">
+                  <h3 className="whitespace-nowrap text-xl font-semibold md:text-2xl">
+                    {f.name}
+                  </h3>
                   <p className="mt-2 text-sm font-medium text-electric">
                     {f.role}
                   </p>

@@ -43,7 +43,7 @@ export type Founder = {
  */
 export const founders: Founder[] = [
   {
-    name: "Fabio Crismanis",
+    name: "Fabio Volfe Crismanis",
     role: "Cofundador · Tecnologia & Automação",
     focus:
       "Arquitetura de automação, agentes de IA e engenharia dos processos que sustentam a operação.",
