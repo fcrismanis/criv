@@ -71,8 +71,18 @@ certbot certificates
 
 ```bash
 git pull
-docker compose up -d --build   # rebuild só reinicia o serviço app
+set -a; source .env.production; set +a   # exporta NEXT_PUBLIC_* pro build-arg do compose
+docker compose up -d --build             # rebuild só reinicia o serviço app
 ```
+
+**Importante — `NEXT_PUBLIC_*` (Cal.com, Supabase):** Next.js inline essas
+vars no bundle em build time. `env_file: .env.production` no compose só
+afeta o container em runtime, não o estágio de build da imagem. Por isso
+`docker compose build`/`up --build` precisa da var já exportada no shell
+(`source .env.production`) — sem isso `NEXT_PUBLIC_CAL_LINK` vai vazia pro
+build e `/agendar` cai no placeholder mesmo com a env certa no `.env`.
+Trocou o valor de uma `NEXT_PUBLIC_*`? Sempre rebuild, `restart` sozinho
+não pega.
 
 Nginx não precisa reload a menos que `nginx/criv.dev.host.conf` (ou a
 cópia em `/etc/nginx/sites-available/criv.dev`) mude — nesse caso, `nginx

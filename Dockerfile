@@ -10,6 +10,12 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# NEXT_PUBLIC_* precisa existir em build time (Next inline no bundle) —
+# env_file do compose só afeta runtime, não este estágio.
+ARG NEXT_PUBLIC_CAL_LINK
+ENV NEXT_PUBLIC_CAL_LINK=$NEXT_PUBLIC_CAL_LINK
+
 RUN npm run build
 
 FROM node:22-slim AS runner

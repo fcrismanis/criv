@@ -1,6 +1,9 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_CAL_LINK: ${NEXT_PUBLIC_CAL_LINK}
     container_name: criv-app
     restart: unless-stopped
     ports:
