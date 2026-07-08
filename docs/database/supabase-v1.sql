@@ -80,9 +80,15 @@ create table if not exists agendamentos (
 create index if not exists agendamentos_lead_id_idx on agendamentos (lead_id);
 
 -- ============================================================
--- RLS: desabilitado por padrão nesta v1 — todo acesso passa pela
--- service role key em rotas server-side (src/app/api/**). Não
--- expor SUPABASE_SERVICE_ROLE_KEY no client. Se no futuro o client
--- (anon key) passar a acessar essas tabelas direto, habilitar RLS
--- e escrever policies antes.
+-- RLS: habilitado nas 4 tabelas (sem policies — deny-all pra
+-- anon/authenticated). Todo acesso da app passa pela service role
+-- key em rotas server-side (src/app/api/**), que bypassa RLS
+-- sempre — nenhuma policy necessária pro fluxo atual. Não expor
+-- SUPABASE_SERVICE_ROLE_KEY no client. Se no futuro o client
+-- (anon key) precisar acessar essas tabelas direto, escrever
+-- policies explícitas antes.
 -- ============================================================
+alter table leads enable row level security;
+alter table diagnosticos enable row level security;
+alter table email_events enable row level security;
+alter table agendamentos enable row level security;
