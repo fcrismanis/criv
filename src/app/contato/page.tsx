@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { PageHero } from "@/components/institucional/institucional";
+import { ContatoForm } from "@/components/contato/contato-form";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contato",
@@ -9,9 +11,14 @@ export const metadata: Metadata = {
 
 export default function ContatoPage() {
   return (
-    <PlaceholderPage
+    <PageHero
+      eyebrow="Contato"
       title="Fale com a gente"
-      description="O formulário de contato está em construção. Enquanto isso: assuntos gerais em contato@criv.dev, vendas e propostas em comercial@criv.dev, suporte em suporte@criv.dev — ou faça o diagnóstico gratuito, respondemos rápido."
-    />
+      description={`Preencha o formulário abaixo — respondemos rápido. Assuntos gerais em ${siteConfig.emails.contato.address}, vendas e propostas em ${siteConfig.emails.comercial.address}, suporte em ${siteConfig.emails.suporte.address}.`}
+    >
+      <div className="mx-auto mt-4 w-full max-w-md">
+        <ContatoForm />
+      </div>
+    </PageHero>
   );
 }
